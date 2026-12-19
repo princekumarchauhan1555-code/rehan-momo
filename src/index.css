@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --rm-primary: #c8281e;
+  --rm-primary-hover: #a61e16;
+  --rm-bg: #faf7f2;
+  --rm-surface: #ffffff;
+  --rm-surface-soft: #f2ece3;
+  --rm-charcoal: #191615;
+  --rm-charcoal-soft: #262220;
+  --rm-text: #1f1b19;
+  --rm-muted: #665d57;
+  --rm-border: #e6ddd1;
+  --rm-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --rm-font-body: 'DM Sans', system-ui, sans-serif;
+  --rm-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--rm-bg);
+    color: var(--rm-text);
+    font-family: var(--rm-font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--rm-bg);
+    color: var(--rm-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--rm-font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--rm-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth drawer/modal transitions respecting reduced motion */
+@keyframes rmFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rmSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rmSlideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-rm-fade {
+  animation: rmFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-rm-up {
+  animation: rmSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-rm-drawer {
+  animation: rmSlideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rm-fade,
+  .animate-rm-up,
+  .animate-rm-drawer {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
